@@ -1,0 +1,465 @@
+{
+ "Y1": {
+  "admission": "ADMITTED_AS_NEW",
+  "association": null,
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_history": [
+   {
+    "outcome": {
+     "completing": true,
+     "executed": true,
+     "terminal": "completed"
+    },
+    "submission_id": "S1"
+   }
+  ],
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "presented_submission_id": "S2",
+  "task": "T2",
+  "task_state": null
+ },
+ "Y2": {
+  "admission": "ADMITTED_AS_NEW",
+  "association": null,
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_history": [
+   {
+    "outcome": {
+     "completing": true,
+     "executed": true,
+     "terminal": "completed"
+    },
+    "submission_id": "S1"
+   }
+  ],
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "presented_submission_id": "S2",
+  "task": "T2",
+  "task_state": null
+ },
+ "Y3": {
+  "edited_t19": {
+   "admission": "REFUSED_REPLAY_EXPIRED",
+   "association": null,
+   "carried_outcome": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "carried_outcome_label": "first submission accepted under this key",
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S1",
+   "task": null,
+   "task_state": null
+  },
+  "edited_t20": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "edited_t25": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "edited_t29": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "edited_t30": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "UNAVAILABLE",
+   "outcome_history": [],
+   "outcome_original": "UNAVAILABLE",
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "identical_t19": {
+   "admission": "REFUSED_REPLAY_EXPIRED",
+   "association": null,
+   "carried_outcome": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "carried_outcome_label": "first submission accepted under this key",
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S1",
+   "task": null,
+   "task_state": null
+  },
+  "identical_t20": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "identical_t25": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "identical_t29": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "identical_t30": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "UNAVAILABLE",
+   "outcome_history": [],
+   "outcome_original": "UNAVAILABLE",
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  }
+ },
+ "Y4": {
+  "admit_t20": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "retry_t30": {
+   "admission": "REFUSED_REPLAY_EXPIRED",
+   "association": null,
+   "carried_outcome": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "carried_outcome_label": "outcome of submission S2 accepted under this key (not the first submission)",
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "presented_submission_id": "S2",
+   "task": null,
+   "task_state": null
+  }
+ },
+ "Y4b": {
+  "admit_t20": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "retry_t30": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": "completed"
+  }
+ },
+ "Y4c": {
+  "admit_t20": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "retry_t30": {
+   "admission": "REFUSED_REPLAY_EXPIRED",
+   "association": null,
+   "carried_outcome": "UNKNOWN",
+   "carried_outcome_label": "outcome of submission S2 accepted under this key (not the first submission)",
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": "UNKNOWN",
+   "presented_submission_id": "S2",
+   "task": null,
+   "task_state": null
+  }
+ },
+ "Y5": {
+  "admission": "ADMITTED_AS_NEW",
+  "association": null,
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "UNAVAILABLE",
+  "outcome_history": [],
+  "outcome_original": "UNAVAILABLE",
+  "presented_submission_id": "S2",
+  "task": "T2",
+  "task_state": null
+ },
+ "Y6": {
+  "admission": "CONFLICT",
+  "association": "T2",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_history": [
+   {
+    "outcome": {
+     "completing": true,
+     "executed": true,
+     "terminal": "completed"
+    },
+    "submission_id": "S1"
+   }
+  ],
+  "outcome_original": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "presented_submission_id": "S2",
+  "task": null,
+  "task_state": "working"
+ }
+}
