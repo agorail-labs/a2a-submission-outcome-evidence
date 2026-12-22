@@ -1,0 +1,104 @@
+{
+ "X1": {
+  "admission": "REFUSED_REPLAY_EXPIRED",
+  "association": null,
+  "carried_outcome": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "carried_outcome_label": "first submission accepted under this key",
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "task": null,
+  "task_state": null
+ },
+ "X2": {
+  "admission": "REPLAY",
+  "association": "T1",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "UNKNOWN",
+  "outcome_original": "UNKNOWN",
+  "task": "T1",
+  "task_state": "working"
+ },
+ "X3": {
+  "admission": "REPLAY",
+  "association": "T1",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "outcome_original": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "task": "T1",
+  "task_state": "completed"
+ },
+ "X4": {
+  "admission": "REFUSED_REPLAY_EXPIRED",
+  "association": null,
+  "carried_outcome": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "carried_outcome_label": "first submission accepted under this key",
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "task": null,
+  "task_state": null
+ },
+ "X5": {
+  "admission": "REPLAY",
+  "association": "T1",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "outcome_original": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "task": "T1",
+  "task_state": "working"
+ },
+ "X6": {
+  "admission": "REPLAY",
+  "association": "T1",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "UNAVAILABLE",
+  "outcome_original": "UNAVAILABLE",
+  "task": "T1",
+  "task_state": "completed"
+ },
+ "X7": {
+  "admission": "ADMITTED_AS_NEW",
+  "association": null,
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "UNAVAILABLE",
+  "outcome_original": "UNAVAILABLE",
+  "task": "T2",
+  "task_state": null
+ }
+}

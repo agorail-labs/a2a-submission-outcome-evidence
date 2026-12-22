@@ -1,0 +1,120 @@
+{
+ "CTL-1": {
+  "ADM": [
+   "REPLAY",
+   "T1"
+  ],
+  "ASSOC": "T1",
+  "OUTCOME": {
+   "executed": true,
+   "completing": false,
+   "terminal": null
+  },
+  "STATE": "working"
+ },
+ "CTL-2": {
+  "ADM": [
+   "REFUSED_REPLAY_EXPIRED",
+   null
+  ],
+  "ASSOC": null,
+  "OUTCOME": null,
+  "STATE": null
+ },
+ "CTL-3": {
+  "ADM": [
+   "ADMITTED",
+   null
+  ],
+  "ASSOC": null,
+  "OUTCOME": null,
+  "STATE": null
+ },
+ "EXT-1": {
+  "ADM": [
+   "REFUSED_REPLAY_EXPIRED",
+   null
+  ],
+  "ASSOC": null,
+  "OUTCOME": {
+   "executed": true,
+   "completing": false,
+   "terminal": null
+  },
+  "STATE": null
+ },
+ "EXT-2": {
+  "ADM": [
+   "REPLAY",
+   "T1"
+  ],
+  "ASSOC": "T1",
+  "OUTCOME": "UNKNOWN",
+  "STATE": "working"
+ },
+ "EXT-3_retryA": {
+  "ADM": [
+   "REPLAY",
+   "T1"
+  ],
+  "ASSOC": "T1",
+  "OUTCOME": {
+   "executed": true,
+   "completing": false,
+   "terminal": null
+  },
+  "STATE": "completed"
+ },
+ "EXT-3_outcomeC": {
+  "ADM": [
+   "REPLAY",
+   "T1"
+  ],
+  "ASSOC": "T1",
+  "OUTCOME": {
+   "executed": true,
+   "completing": true,
+   "terminal": "completed"
+  },
+  "STATE": "completed"
+ },
+ "EXT-3_mutant_claim": "A completed the task",
+ "EXT-3_mutant_is_wrong": true,
+ "EXT-4": {
+  "ADM": [
+   "ADMITTED",
+   null
+  ],
+  "ASSOC": null,
+  "OUTCOME": null,
+  "STATE": null,
+  "HISTORY_KEYS": [
+   "A",
+   "B"
+  ],
+  "ASSOC_FROM_HISTORY": "T1"
+ },
+ "EXT-4b": {
+  "ADM": [
+   "ADMITTED",
+   null
+  ],
+  "ASSOC": null,
+  "OUTCOME": null,
+  "STATE": null,
+  "HISTORY_KEYS": [
+   "B"
+  ],
+  "ASSOC_FROM_HISTORY": null
+ },
+ "CTL-4": {
+  "all-retained": "ADMITTED",
+  "marker-only": "ADMITTED",
+  "none-retained": "ADMITTED"
+ },
+ "CTL-5": {
+  "decision": "ACCEPT",
+  "task": "T1",
+  "tasks_created": 1
+ }
+}

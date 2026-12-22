@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this fixture or its findings, please cite it as below."
+title: "A2A Submission Outcome Evidence: an exploratory companion fixture for A2A issue #1987"
+abstract: >-
+  A deterministic, synthetic reference model demonstrating that
+  submission-outcome evidence — how an individual message submission
+  ended — is a retention guarantee mechanically independent of
+  duplicate suppression and of submission-to-task association in the
+  A2A idempotency discussion. Includes a preserved baseline fixture
+  with expectations frozen before implementation, a separate extension
+  scenario set, and deliberately incorrect mutant implementations that
+  the frozen expectations must catch.
+authors:
+  - family-names: "Garg"
+    given-names: "Arjun"
+    affiliation: "Agorail Labs"
+    orcid: "https://orcid.org/0009-0003-3474-0840"
+repository-code: "https://github.com/agorail-labs/a2a-submission-outcome-evidence"
+url: "https://agorail.org"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-22"
+keywords:
+  - A2A
+  - idempotency
+  - safe retries
+  - outcome evidence
+  - agent protocols
+references:
+  - title: "A2A issue #1987 — [Epic] Idempotency & safe retries"
+    type: discussion
+    url: "https://github.com/a2aproject/A2A/issues/1987"
