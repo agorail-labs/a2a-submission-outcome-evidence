@@ -18,8 +18,8 @@ authors:
 repository-code: "https://github.com/agorail-labs/a2a-submission-outcome-evidence"
 url: "https://agorail.org"
 license: Apache-2.0
-version: "1.0.0"
-date-released: "2026-12-22"
+version: "1.0.2"
+date-released: "2026-12-27"
 keywords:
   - A2A
   - idempotency

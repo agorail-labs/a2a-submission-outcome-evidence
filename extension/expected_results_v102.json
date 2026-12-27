@@ -1,0 +1,622 @@
+{
+ "Z1": {
+  "noprior_t23": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "noprior_t30": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "noprior_t31": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "prior_t23": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": false,
+      "executed": true,
+      "terminal": null
+     },
+     "submission_id": "S3"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S4",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "prior_t30": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": false,
+      "executed": true,
+      "terminal": null
+     },
+     "submission_id": "S3"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S4",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "prior_t31": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S4",
+   "task": "T1",
+   "task_state": "completed"
+  }
+ },
+ "Z10": {
+  "completing": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "first": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "presented_submission_id": "S1",
+   "task": "T1",
+   "task_state": "completed"
+  }
+ },
+ "Z11": {
+  "p1": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S1",
+   "task": "T1",
+   "task_state": "completed"
+  },
+  "p2": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "presented_submission_id": "S3",
+   "task": "T2",
+   "task_state": "working"
+  }
+ },
+ "Z12": {
+  "admission": "REPLAY",
+  "association": "T1",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "outcome_history": [
+   {
+    "outcome": {
+     "completing": false,
+     "executed": true,
+     "terminal": null
+    },
+    "submission_id": "S3"
+   }
+  ],
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "presented_submission_id": "S4",
+  "task": "T1",
+  "task_state": "completed"
+ },
+ "Z2": {
+  "noprior_t23": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T2",
+   "task_state": "completed"
+  },
+  "noprior_t30": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T2",
+   "task_state": "completed"
+  },
+  "noprior_t31": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S3",
+   "task": "T2",
+   "task_state": "completed"
+  },
+  "prior_t23": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": false,
+      "executed": true,
+      "terminal": null
+     },
+     "submission_id": "S3"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S4",
+   "task": "T2",
+   "task_state": "completed"
+  },
+  "prior_t30": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": false,
+      "executed": true,
+      "terminal": null
+     },
+     "submission_id": "S3"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S4",
+   "task": "T2",
+   "task_state": "completed"
+  },
+  "prior_t31": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S4",
+   "task": "T2",
+   "task_state": "completed"
+  }
+ },
+ "Z3": {
+  "admit_t20": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "retry_t30": {
+   "admission": "REPLAY",
+   "association": "T2",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": "completed"
+  }
+ },
+ "Z4": {
+  "new_key": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "presented_submission_id": "S2",
+   "task": "T1",
+   "task_state": "working"
+  },
+  "orig_key": {
+   "admission": "REPLAY",
+   "association": "T1",
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "outcome_history": [],
+   "outcome_original": {
+    "completing": false,
+    "executed": true,
+    "terminal": null
+   },
+   "presented_submission_id": "S1",
+   "task": "T1",
+   "task_state": "working"
+  }
+ },
+ "Z5": {
+  "admission": "REPLAY",
+  "association": "T1",
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "outcome_history": [],
+  "outcome_original": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "presented_submission_id": "S3",
+  "task": "T1",
+  "task_state": "working"
+ },
+ "Z6": {
+  "admission": "REFUSED_REPLAY_EXPIRED",
+  "association": null,
+  "carried_outcome": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "carried_outcome_label": "first submission accepted under this key",
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_history": [],
+  "outcome_original": {
+   "completing": false,
+   "executed": true,
+   "terminal": null
+  },
+  "presented_submission_id": "S3",
+  "task": null,
+  "task_state": null
+ },
+ "Z7": {
+  "admission": "ADMITTED_AS_NEW",
+  "association": null,
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_history": [
+   {
+    "outcome": {
+     "completing": true,
+     "executed": true,
+     "terminal": "completed"
+    },
+    "submission_id": "S1"
+   }
+  ],
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "presented_submission_id": "S2",
+  "task": "T2",
+  "task_state": null
+ },
+ "Z8": {
+  "admission": "ADMITTED_AS_NEW",
+  "association": null,
+  "carried_outcome": null,
+  "carried_outcome_label": null,
+  "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+  "outcome_history": [
+   {
+    "outcome": {
+     "completing": true,
+     "executed": true,
+     "terminal": "completed"
+    },
+    "submission_id": "S1"
+   }
+  ],
+  "outcome_original": {
+   "completing": true,
+   "executed": true,
+   "terminal": "completed"
+  },
+  "presented_submission_id": "S2",
+  "task": "T2",
+  "task_state": null
+ },
+ "Z9": {
+  "t29": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "NOT_ESTABLISHED",
+   "outcome_history": [
+    {
+     "outcome": {
+      "completing": true,
+      "executed": true,
+      "terminal": "completed"
+     },
+     "submission_id": "S1"
+    }
+   ],
+   "outcome_original": {
+    "completing": true,
+    "executed": true,
+    "terminal": "completed"
+   },
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  },
+  "t30": {
+   "admission": "ADMITTED_AS_NEW",
+   "association": null,
+   "carried_outcome": null,
+   "carried_outcome_label": null,
+   "outcome_attributable_to_presented": "UNAVAILABLE",
+   "outcome_history": [],
+   "outcome_original": "UNAVAILABLE",
+   "presented_submission_id": "S2",
+   "task": "T2",
+   "task_state": null
+  }
+ }
+}

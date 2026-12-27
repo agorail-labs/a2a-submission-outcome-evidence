@@ -101,6 +101,16 @@ that the frozen expectations must catch:
 | X6 Outcome evidence expires first | Suppression and association alone cannot establish the outcome |
 | X7 Cross-principal presentation | No disclosure of another principal's task or historical outcome (mutant M3 caught here) |
 
+**`extension/` corrections** — two later defects in the extension
+model itself, each found from the #1987 discussion, each corrected
+with expectations frozen before the fix, and each preserving every
+earlier frozen result:
+
+| Release | Defect and correction |
+|---|---|
+| v1.0.1 (Y1–Y6, mutants M4–M5) | A resend admitted as a new submission after suppression expiry inherited the earlier submission's outcome as its own. The model became generation-based: a surviving earlier outcome is reported as history, never as the presented submission's outcome |
+| v1.0.2 (Z1–Z12, mutants M6–M10) | A new instruction on the *same* task, under a scoped key after that key's marker expired, overwrote the earlier submission's outcome, because submission identity was derived from the task's creating submission. Identity now derives from the admission event, with a live-generation update (same key, task and binding) still continuing its own submission in place |
+
 ## The worked multi-turn example (X3 / EXT-3)
 
 Three instructions land on one task:
@@ -126,7 +136,7 @@ the extension's observed-results record.
 
 ```sh
 python3 baseline/run_and_check.py    # re-runs the frozen baseline fixture
-python3 extension/run_and_check.py   # X1-X7 plus the three mutant checks
+python3 extension/run_and_check.py   # X1-X7, Y1-Y6, Z1-Z12 plus mutant checks M1-M10
 ```
 
 Each checker exits 0 only if the model's output matches the frozen
@@ -147,6 +157,8 @@ python3 baseline/run_and_check.py && python3 extension/run_and_check.py
 | Baseline EXT-1, EXT-2, EXT-3 | Garg's verification comment, 2026-12-22 ([#1987, comment 7934211362](https://github.com/a2aproject/A2A/issues/1987#issuecomment-7934211362)) |
 | Outcome evidence as an expectation without a third window; REPLAY_EXPIRED carrying a labelled historical outcome | Suirindo's proposed text, 2026-12-22 ([#1987, comment 7935835573](https://github.com/a2aproject/A2A/issues/1987#issuecomment-7935835573)) |
 | Extension X1–X7 (incl. edited-resend attribution, X4) | Built in response to that proposal and his fixture request in the same comment |
+| Extension correction Y1–Y6 (v1.0.1) | Outcome-inheritance counterexample by Poke-nushi, reproduced by suirindo ([#1987, comments 7944001562 / 7957371472](https://github.com/a2aproject/A2A/issues/1987#issuecomment-7944001562)) |
+| Extension correction Z1–Z12 (v1.0.2) | Same-task outcome-overwrite counterexample by Staceymoe ([#1987, comment 8127041211](https://github.com/a2aproject/A2A/issues/1987#issuecomment-8127041211)) |
 | Two windows R/D and REPLAY_EXPIRED themselves | Suirindo's kit and proposal ([#1987, comment 7929934132](https://github.com/a2aproject/A2A/issues/1987#issuecomment-7929934132)) — his contribution, not this repository's |
 
 ## Limitations
@@ -164,6 +176,11 @@ python3 baseline/run_and_check.py && python3 extension/run_and_check.py
 - The current A2A specification (§3.3.1) makes duplicate detection a
   MAY. Nothing here is a conformance requirement, and no result should
   be cited as one.
+
+## Changelog
+
+See `CHANGELOG.md` for the v1.0.1 and v1.0.2 extension corrections
+and their credits.
 
 ## Licensing
 

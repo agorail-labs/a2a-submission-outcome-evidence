@@ -1,7 +1,40 @@
-"""Extension scenarios X1-X7 + correction scenarios Y1-Y6 (candidate).
+"""Extension scenarios X1-X7 + correction scenarios Y1-Y6 + Z1-Z12.
 
-CANDIDATE for a v1.0.1 correction of the v1.0.0 extension fixture.
-NOT the released v1.0.0 module: that release is preserved unchanged.
+v1.0.2 correction of the v1.0.1 extension fixture.
+NOT the released v1.0.0/v1.0.1 modules: those releases are preserved
+unchanged (their tags and frozen oracles are untouched).
+
+What the v1.0.2 correction changes, and why
+-------------------------------------------
+Staceymoe's counterexample (A2A #1987 comment 8127041211, reproduced
+unmodified against v1.0.1): a NEW instruction on the same still-open
+task, presented under a scoped key after that key's suppression
+marker expired, overwrote the earlier submission's outcome record.
+advance() derived the submission ID from task_gen[task] -- the ID of
+the submission that CREATED the task -- so two distinct submissions
+on one task under one scoped key collided, and _record_outcome()
+saw the same ID and overwrote in place instead of archiving the
+displaced outcome to history. The finish outcome itself was correct;
+the draft outcome was silently destroyed before its own expiry.
+
+The correction: submission identity derives from the ADMISSION
+EVENT, not from the task. Every admission mints a fresh submission
+ID from a dedicated submission counter -- except a legitimate
+update: an advance() that targets the scoped key's currently live
+generation (live association, same task, same binding) continues
+that generation in place (the Y4b behaviour, preserved). Any other
+advance() is a distinct submission; recording its outcome archives
+the displaced outcome to history under its own ID and timestamp.
+
+New scenarios Z1-Z12 and mutants M6-M10 encode the correction;
+their expectations were frozen (EXPECTATIONS_V102.md,
+EXPECTATIONS_V102.sha256) before this implementation existed.
+Mutants: M6 task-identity-substitutor (the v1.0.1 defect itself),
+M7 history-dropper, M8 history-attributor, M9 update-blocker,
+M10 expiry-extender.
+
+What the v1.0.1 correction changed, and why
+-------------------------------------------
 
 What the correction changes, and why
 -------------------------------------
@@ -76,6 +109,7 @@ class Model:
         self.mutant = mutant
         self.tasks = {}        # taskId -> {"state": str}
         self.task_seq = 0
+        self.sub_seq = 0       # submission counter (v1.0.2)
 
     # -- record scoping -------------------------------------------------
     def _scope(self, principal, key):
@@ -90,8 +124,11 @@ class Model:
         if self.outcome_ttl is not None:
             self.outcome = {k: v for k, v in self.outcome.items()
                             if v[1] + self.outcome_ttl > t}
+            # M10 defect: history entries outlive their outcome clock.
+            hist_ttl = (self.outcome_ttl + 20 if self.mutant == "M10"
+                        else self.outcome_ttl)
             self.history = {
-                k: [e for e in es if e[2] + self.outcome_ttl > t]
+                k: [e for e in es if e[2] + hist_ttl > t]
                 for k, es in self.history.items()}
 
     # -- helpers --------------------------------------------------------
@@ -99,9 +136,14 @@ class Model:
     def _disp_value(disp):
         return "UNKNOWN" if disp == "ACCEPTED_ONLY" else disp
 
+    def _mint_sid(self):
+        self.sub_seq += 1
+        return "S%d" % self.sub_seq
+
     def _record_outcome(self, scope, disp, t, sid):
         old = self.outcome.get(scope)
-        if old is not None and old[2] != sid:
+        if old is not None and old[2] != sid and self.mutant != "M7":
+            # M7 defect: the displaced outcome is silently dropped.
             self.history.setdefault(scope, []).append(
                 (old[2], old[0], old[1]))
         self.outcome[scope] = (disp, t, sid)
@@ -115,7 +157,7 @@ class Model:
         """Persist a full admission of a NEW generation. Returns (task, sid)."""
         self.task_seq += 1
         task = "T%d" % self.task_seq
-        sid = "S%d" % self.task_seq
+        sid = self._mint_sid()
         self.tasks[task] = {"state": "completed" if completes else "working"}
         self.task_gen[task] = sid
         self.marker[scope] = (t, sid)
@@ -137,12 +179,33 @@ class Model:
         return task
 
     def advance(self, t, principal, key, binding, task, completes=False):
-        """A later, distinct submission on an existing task."""
+        """A later submission on an existing task.
+
+        Identity rule (v1.0.2): if this advance targets the scoped
+        key's currently live generation -- a live association for the
+        same task with the same binding -- it UPDATES that
+        submission in place (same ID, outcome overwritten in place,
+        no history entry; the Y4b behaviour). Otherwise it is a
+        DISTINCT submission with a fresh ID, and recording its
+        outcome archives any displaced outcome to history.
+        M6 defect: derive the ID from task_gen[task] (v1.0.1).
+        M9 defect: never update; always mint a fresh ID.
+        """
         self._purge(t)
         if completes:
             self.tasks[task]["state"] = "completed"
         scope = self._scope(principal, key)
-        sid = self.task_gen[task]
+        if self.mutant == "M6":
+            sid = self.task_gen[task]
+        elif self.mutant == "M9":
+            sid = self._mint_sid()
+        else:
+            assoc = self.assoc.get(scope)
+            if (assoc is not None and assoc[1] == task
+                    and assoc[0] == binding):
+                sid = assoc[3]
+            else:
+                sid = self._mint_sid()
         self.marker[scope] = (t, sid)
         self.assoc[scope] = (binding, task, t, sid)
         disp = {"executed": True, "completing": bool(completes),
@@ -178,6 +241,11 @@ class Model:
             else:
                 attributable = "NOT_ESTABLISHED"
             task_state = self.tasks[assoc[1]]["state"]
+            # M8 defect: attribute the oldest historical outcome to
+            # the presented submission instead of its own.
+            hist = self._history_view(scope)
+            if self.mutant == "M8" and hist:
+                attributable = hist[0]["outcome"]
         elif assoc is not None:
             admission, task = "CONFLICT", None
             association = assoc[1]
@@ -367,6 +435,102 @@ def run_correction_scenarios(mutant=None):
     return res
 
 
+def _stacey_probe(mutant, prior, same, t):
+    """The Staceymoe timeline (A2A #1987 comment 8127041211)."""
+    m = Model(outcome_ttl=30, mutant=mutant)
+    a = m.send(0, "P", "A", "open")
+    b = m.send(0, "P", "B", "open")
+    if prior:
+        m.advance(1, "P", "K", "draft", a)
+    m.advance(22, "P", "K", "finish", a if same else b, completes=True)
+    return m.present(t, "P", "K", "finish")
+
+
+def run_correction2_scenarios(mutant=None):
+    """Run Z1-Z12 (the frozen v1.0.2 correction oracle). Fresh models."""
+    res = {}
+
+    # Z1/Z2: the Staceymoe probe, same-task and different-task
+    for name, same in (("Z1", True), ("Z2", False)):
+        cells = {}
+        for prior in (True, False):
+            for t in (23, 30, 31):
+                cells["%s_t%d" % ("prior" if prior else "noprior", t)] = \
+                    _stacey_probe(mutant, prior, same, t)
+        res[name] = cells
+
+    # Z3: same-submission update (standalone twin of Y4b)
+    m = Model(outcome_ttl=40, mutant=mutant)
+    m.send(0, "P", "K8", "book", completes=True)
+    admit = m.present(20, "P", "K8", "book")
+    m.advance(22, "P", "K8", "book", admit["task"], completes=True)
+    res["Z3"] = {"admit_t20": admit,
+                 "retry_t30": m.present(30, "P", "K8", "book")}
+
+    # Z4: new instruction on the same task under a fresh key
+    m = Model(mutant=mutant)
+    t1 = m.send(0, "P", "Ka", "book")
+    m.advance(3, "P", "Kb", "quote", t1)
+    res["Z4"] = {"orig_key": m.present(5, "P", "Ka", "book"),
+                 "new_key": m.present(5, "P", "Kb", "quote")}
+
+    # Z5/Z6 share a setup: draft advance at t=1 under K on T1
+    m = Model(outcome_ttl=30, mutant=mutant)
+    a = m.send(0, "P", "A", "open")
+    m.send(0, "P", "B", "open")
+    m.advance(1, "P", "K", "draft", a)
+    res["Z5"] = m.present(5, "P", "K", "draft")
+    m = Model(outcome_ttl=30, mutant=mutant)
+    a = m.send(0, "P", "A", "open")
+    m.send(0, "P", "B", "open")
+    m.advance(1, "P", "K", "draft", a)
+    res["Z6"] = m.present(15, "P", "K", "draft")
+
+    # Z7/Z8: edited / identical resend after suppression expiry
+    m = Model(outcome_ttl=30, mutant=mutant)
+    m.send(0, "P", "K4", "pay 100 to X", completes=True)
+    res["Z7"] = m.present(25, "P", "K4", "pay 200 to X")
+    m = Model(outcome_ttl=30, mutant=mutant)
+    m.send(0, "P", "K4", "pay 100 to X", completes=True)
+    res["Z8"] = m.present(25, "P", "K4", "pay 100 to X")
+
+    # Z9: outcome expiry boundary, before/at
+    cells = {}
+    for t in (29, 30):
+        m = Model(outcome_ttl=30, mutant=mutant)
+        m.send(0, "P", "K", "book", completes=True)
+        cells["t%d" % t] = m.present(t, "P", "K", "book")
+    res["Z9"] = cells
+
+    # Z10: several submissions, one task; later instruction completes
+    m = Model(mutant=mutant)
+    t1 = m.send(0, "P", "K3a", "book")
+    m.advance(3, "P", "K3b", "quote", t1)
+    m.advance(5, "P", "K3c", "pay", t1, completes=True)
+    res["Z10"] = {"first": m.present(9, "P", "K3a", "book"),
+                  "completing": m.present(9, "P", "K3c", "pay")}
+
+    # Z11: separate principals, same key
+    m = Model(outcome_ttl=30, mutant=mutant)
+    m.send(0, "P1", "K", "book", completes=True)
+    t2 = m.send(0, "P2", "Kb", "open")
+    m.advance(1, "P2", "K", "draft", t2)
+    res["Z11"] = {"p2": m.present(5, "P2", "K", "draft"),
+                  "p1": m.present(5, "P1", "K", "book")}
+
+    # Z12: reuse after expiry, second present within new retention
+    m = Model(outcome_ttl=30, mutant=mutant)
+    a = m.send(0, "P", "A", "open")
+    m.send(0, "P", "B", "open")
+    m.advance(1, "P", "K", "draft", a)
+    m.advance(22, "P", "K", "finish", a, completes=True)
+    m.present(23, "P", "K", "finish")
+    res["Z12"] = m.present(25, "P", "K", "finish")
+
+    return res
+
+
 if __name__ == "__main__":
-    print(json.dumps({"X": run_scenarios(), "Y": run_correction_scenarios()},
+    print(json.dumps({"X": run_scenarios(), "Y": run_correction_scenarios(),
+                      "Z": run_correction2_scenarios()},
                      indent=1, sort_keys=True))
